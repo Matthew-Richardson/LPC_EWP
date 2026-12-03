@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="La Plata County EWP map desk for November 2026 flood recovery.">
+<title>La Plata County EWP Map Desk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="identity"><span class="badge" aria-hidden="true">LPC</span><div><span class="jurisdiction">LA PLATA COUNTY · EMERGENCY MANAGEMENT</span><h1>EWP Map Desk</h1></div></div>
+  <div class="header-actions"><span id="mode" class="mode">Demo workspace</span><button type="button" id="connect" class="outline">ArcGIS connection</button></div>
+</header>
+<main>
+  <section class="page-heading"><div><p class="eyebrow">NOVEMBER 2026 FLOOD RECOVERY</p><h2>Watershed projects</h2></div>
+  <div class="page-actions"><button id="export" class="secondary">Map products</button><button class="primary" id="add">Add record</button></div></section>
+  <p id="notice" role="status" class="notice">Sample records are for exploring the tool. Connect a hosted feature service to work with county records.</p>
+  <section class="summary" aria-label="Current workspace summary">
+    <div><span>Waterways</span><strong id="basin-count">7</strong></div>
+    <div><span>Mapped sites</span><strong id="site-count">–</strong></div>
+    <div><span>Records in view</span><strong id="record-count">–</strong></div>
+  </section>
+  <section class="workspace" aria-label="Project viewer and record editor">
+    <aside class="records">
+      <div class="filters"><h3>Records</h3><label>Waterway<select id="waterway"></select></label><label>Dataset<select id="dataset"></select></label><label class="visually-hidden" for="search">Search records</label><input id="search" type="search" placeholder="Search name, ID or status"></div>
+      <div id="records" class="record-list" aria-label="Matching records"></div>
+    </aside>
+    <div class="map-panel">
+      <div class="map-head"><div><h3 id="map-title">County overview</h3><p id="map-subtitle">La Plata County, Colorado</p></div><div class="page-actions"><button class="secondary compact" id="edit" hidden>Edit selected</button><button class="secondary compact" id="fit">Fit map</button></div></div>
+      <div id="map" class="map" aria-label="EWP project map"><div id="offline-map" tabindex="0"></div><div id="arcgis-map" hidden></div><div class="zoom" aria-label="Map zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div><div id="map-hints" hidden><span id="sketch-status"></span><button class="compact" id="undo">Undo vertex</button><button class="primary compact" id="finish">Use geometry</button><button class="compact" id="cancel-sketch">Cancel</button></div></div>
+      <div class="legend"><span><i class="dot legend-site"></i>Site</span><span><i class="line legend-work"></i>Work footprint</span><span><i class="dot legend-flag"></i>Road review flag</span><span><i class="line legend-reach"></i>Screening reach</span><span id="map-source" class="source">Hydrography reference · sample sites</span></div>
+    </div>
+  </section>
+</main>
+<dialog id="settings"><form id="settings-form">
+  <header><div><p class="eyebrow">DATA SOURCE</p><h3>ArcGIS Online connection</h3></div><button type="button" class="close" data-close="settings" aria-label="Close">×</button></header>
+  <p>Publish your geodatabase as a hosted feature layer, then enter the service URL and your registered ArcGIS application ID. ArcGIS permissions control access and editing.</p>
+  <label>Hosted feature service URL <input name="service" type="url" placeholder="https://services…arcgis.com/…/FeatureServer" required></label>
+  <label>ArcGIS OAuth client ID <input name="clientId" autocomplete="off" required></label>
+  <label>ArcGIS organization URL <input name="portal" type="url" value="https://www.arcgis.com" required></label>
+  <div class="callout"><strong>Register this redirect URL in ArcGIS</strong><code id="redirect"></code></div>
+  <p id="connection-feedback" class="feedback" role="status"></p>
+  <footer><button type="button" class="secondary" id="demo">Use demo</button><button class="primary" type="submit" id="sign-in">Save and sign in</button></footer>
+</form></dialog>
+<dialog id="editor"><form id="edit-form">
+  <header><div><p id="edit-kicker" class="eyebrow"></p><h3 id="editor-title">Edit record</h3></div><button type="button" class="close" data-close="editor" aria-label="Close">×</button></header>
+  <div id="edit-target" hidden><label>Waterway<select id="edit-group"></select></label></div>
+  <p id="geometry-state"></p><button type="button" id="draw" class="secondary" hidden>Place on map</button>
+  <div class="fields" id="fields"></div><p id="save-feedback" class="feedback" role="status"></p>
+  <footer><button type="button" class="secondary" data-close="editor">Cancel</button><button type="submit" class="primary" id="save">Save record</button></footer>
+</form></dialog>
+<dialog id="products"><form id="product-form">
+  <header><div><p class="eyebrow">OUTPUT</p><h3>Produce a map</h3></div><button type="button" class="close" data-close="products" aria-label="Close">×</button></header>
+  <label>Map extent<select id="product-area"><option value="current">Current map view</option><option value="county">County overview</option><option value="waterway">Selected waterway</option><option value="record">Selected location</option></select></label>
+  <label>Map title<input id="product-title" required maxlength="100"></label>
+  <label>Page size<select id="paper"><option value="letter">Letter landscape</option><option value="tabloid">Tabloid landscape</option><option value="arch">Arch D landscape</option></select></label>
+  <label>Map note<input id="product-note" maxlength="220" placeholder="Optional scope or status note"></label>
+  <p id="print-feedback" class="feedback" role="status"></p>
+  <footer><button type="button" class="secondary" data-close="products">Cancel</button><button class="primary" type="submit">Open print layout</button></footer>
+</form></dialog>
+<div id="print-page" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
